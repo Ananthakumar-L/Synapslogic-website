@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* SynapsLogic Light Theme (default) */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 195 100% 50%;
+    --secondary-foreground: 222.2 84% 4.9%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom Variables */
+    --noir-gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(195 100% 50%));
+    --noir-gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
+    --noir-glow-primary: 0 0 40px hsl(262 83% 58% / 0.4);
+    --noir-glow-secondary: 0 0 30px hsl(195 100% 50% / 0.3);
+    --noir-shadow-deep: 0 10px 30px -12px hsl(222 35% 6% / 0.15);
+    --noir-transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* App background gradient (light) */
+    --app-background: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 98%));
+
+    /* Sidebar (light) */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 84% 4.9%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  /* Dark mode overrides */
+  .dark {
+    --background: 222 35% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 32% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 32% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 195 100% 50%;
+    --secondary-foreground: 222 35% 6%;
+
+    --muted: 222 25% 12%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 25% 15%;
+    --input: 222 25% 15%;
+    --ring: 262 83% 58%;
+
+    --noir-gradient-card: linear-gradient(145deg, hsl(222 32% 8%), hsl(222 25% 12%));
+    --noir-shadow-deep: 0 25px 50px -12px hsl(222 35% 6% / 0.8);
+    --app-background: linear-gradient(180deg, hsl(222 35% 6%), hsl(222 32% 8%));
+
+    --sidebar-background: 222 32% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 222 25% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 25% 15%;
+    --sidebar-ring: 262 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins antialiased;
+    background: var(--app-background);
+    min-height: 100vh;
+  }
+
+  html {
+    /* Reduce root font-size so rem-based Tailwind sizes scale down across the whole site */
+    font-size: 14px; /* default is 16px; 14px reduces overall sizing by ~12.5% */
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .noir-gradient-text {
+    background: var(--noir-gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .noir-glow {
+    box-shadow: var(--noir-glow-primary);
+  }
+
+  .noir-card {
+    background: var(--noir-gradient-card);
+    box-shadow: var(--noir-shadow-deep);
+    border: 1px solid hsl(var(--border));
+    transition: var(--noir-transition-smooth);
+  }
+
+  .noir-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--noir-glow-primary), var(--noir-shadow-deep);
+  }
+
+  .navbar-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--background)) 0%,
+      hsl(195 100% 97%) 50%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  .logo-glow {
+    filter: drop-shadow(0 0 8px hsl(195 100% 50% / 0.6)) 
+            drop-shadow(0 0 16px hsl(195 100% 50% / 0.3));
+  }
+
+  .hero-animate {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Additional subtle motion */
+  @keyframes floatSmall {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes orbital {
+    0%   { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+    50%  { transform: rotate(180deg) translateX(40px) rotate(-180deg); }
+    100% { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+  }
+
+  .animate-float-small { animation: floatSmall 5s ease-in-out infinite; }
+  .animate-orbital { animation: orbital 12s linear infinite; }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+
+  /* Trusted Brands Scroll Animation */
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
